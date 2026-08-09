@@ -106,6 +106,12 @@ coming soon" note (mirroring the real site). No general phone/email/HQ address i
 published by Reflex, so none is invented — each store's local number is provided in
 the locator instead.
 
+**Notes on links.** The Shopify store (`shop.reflexsupplements.com`) is currently
+offline (HTTP 404), so every shopping link — goal tiles, product categories, "Shop
+All", the Search/Cart icons and the footer "Online Store" — falls back to the live
+site. Flip `STORE_ONLINE` in `lib/content.ts` to `true` to restore the real
+collection deep-links the moment the store is back.
+
 ## Imagery
 
 Editorial fitness photography uses royalty-free **Unsplash** URLs, treated

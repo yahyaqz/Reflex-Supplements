@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { Reveal } from "./ui/Reveal";
-import { categories, img, SHOP } from "@/lib/content";
+import { categories, img, storeHref } from "@/lib/content";
 
 export function ProductCategories() {
   const floatRef = useRef<HTMLDivElement>(null);
@@ -85,7 +85,7 @@ export function ProductCategories() {
 
         <div className="shop__foot">
           <span className="ship-badge"><span className="dot" /> Free Canada-Wide Shipping Over $99</span>
-          <a className="btn btn--light btn--lg" href={`${SHOP}/collections/our-products`} target="_blank" rel="noopener">
+          <a className="btn btn--light btn--lg" href={storeHref("/collections/our-products")} target="_blank" rel="noopener">
             <span>Shop All <span className="arw">→</span></span>
           </a>
         </div>

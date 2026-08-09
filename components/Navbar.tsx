@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnnouncementTicker } from "./AnnouncementTicker";
-import { nav } from "@/lib/content";
+import { nav, SITE, storeHref } from "@/lib/content";
 
 function SearchIcon() {
   return (<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>);
@@ -51,8 +51,8 @@ export function Navbar() {
               </ul>
             </nav>
             <div className="nav__actions">
-              <button className="iconbtn" aria-label="Search"><SearchIcon /></button>
-              <button className="iconbtn" aria-label="Cart, 0 items"><CartIcon /></button>
+              <a className="iconbtn" href={SITE} target="_blank" rel="noopener" aria-label="Search reflexsupplements.com"><SearchIcon /></a>
+              <a className="iconbtn" href={storeHref("/cart")} target="_blank" rel="noopener" aria-label="Cart — open the Reflex store"><CartIcon /></a>
               <a className="btn btn--red nav__cta" href="#shop"><span>Shop Now</span></a>
               <button className="burger" aria-label="Open menu" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(true)}>
                 <span /><span /><span />

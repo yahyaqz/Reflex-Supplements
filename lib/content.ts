@@ -8,6 +8,14 @@
 export const SITE = "https://reflexsupplements.com";
 export const SHOP = "https://shop.reflexsupplements.com";
 
+/**
+ * The Shopify store (shop.reflexsupplements.com) is currently OFFLINE (HTTP 404),
+ * so every shopping link falls back to the live site. Flip this to `true` when the
+ * store is restored and all deep-links below resolve to their real collections.
+ */
+export const STORE_ONLINE = false;
+export const storeHref = (path: string) => (STORE_ONLINE ? `${SHOP}${path}` : SITE);
+
 /** Unsplash (royalty-free) editorial fitness imagery, treated monochrome in-app. */
 export const img = (id: string, w = 1000) =>
   `https://images.unsplash.com/photo-${id}?w=${w}&q=80&auto=format&fit=crop`;
@@ -39,22 +47,22 @@ export type Goal = {
 };
 
 export const goals: Goal[] = [
-  { n: "01", title: "Build Muscle", sub: "Protein · Creatine · Mass Gainers", photo: "1541534741688-6078c6bfb5c5", href: `${SHOP}/collections/muscle-building`, featured: true, alt: "Athlete performing a heavy barbell back squat" },
-  { n: "02", title: "Get Strong", sub: "Creatine · Pre-Workout", photo: "1517836357463-d25dfeac3438", href: `${SHOP}/collections/muscle-building`, alt: "Loaded barbell deadlift" },
-  { n: "03", title: "Recover", sub: "Aminos · Sleep · Greens", photo: "1571019613454-1cb2f99b2d8b", href: `${SHOP}/collections/recovery`, alt: "Athlete stretching and recovering" },
-  { n: "04", title: "Energy", sub: "Pre-Workout · Endurance", photo: "1599058917765-a780eda07a3e", href: `${SHOP}/collections/our-products/energy`, alt: "Athlete training with battle ropes" },
-  { n: "05", title: "Health & Wellness", sub: "Vitamins · Immune · Joint", photo: "1607962837359-5e7e89f86776", href: `${SHOP}/collections/vitamins`, alt: "Group running outdoors" },
+  { n: "01", title: "Build Muscle", sub: "Protein · Creatine · Mass Gainers", photo: "1541534741688-6078c6bfb5c5", href: storeHref("/collections/muscle-building"), featured: true, alt: "Athlete performing a heavy barbell back squat" },
+  { n: "02", title: "Get Strong", sub: "Creatine · Pre-Workout", photo: "1517836357463-d25dfeac3438", href: storeHref("/collections/muscle-building"), alt: "Loaded barbell deadlift" },
+  { n: "03", title: "Recover", sub: "Aminos · Sleep · Greens", photo: "1571019613454-1cb2f99b2d8b", href: storeHref("/collections/recovery"), alt: "Athlete stretching and recovering" },
+  { n: "04", title: "Energy", sub: "Pre-Workout · Endurance", photo: "1599058917765-a780eda07a3e", href: storeHref("/collections/our-products/energy"), alt: "Athlete training with battle ropes" },
+  { n: "05", title: "Health & Wellness", sub: "Vitamins · Immune · Joint", photo: "1607962837359-5e7e89f86776", href: storeHref("/collections/vitamins"), alt: "Group running outdoors" },
 ];
 
 export type Category = { n: string; name: string; meta: string; photo: string; href: string };
 
 export const categories: Category[] = [
-  { n: "01", name: "Protein", meta: "Whey · Iso · Vegan · Casein", photo: "1583454110551-21f2fa2afe61", href: `${SHOP}/collections/our-products/protein` },
-  { n: "02", name: "Pre-Workout", meta: "Stim · Pump · Focus", photo: "1599058917765-a780eda07a3e", href: `${SHOP}/collections/types?q=PRE-WORKOUT` },
-  { n: "03", name: "Creatine", meta: "Mono · HCL · Blends", photo: "1517836357463-d25dfeac3438", href: `${SHOP}/collections/types?q=Creatine` },
-  { n: "04", name: "Vitamins & Health", meta: "Immune · Joint · Sleep", photo: "1571019613454-1cb2f99b2d8b", href: `${SHOP}/collections/vitamins` },
-  { n: "05", name: "Amino Acids", meta: "BCAA · EAA · Glutamine", photo: "1517963879433-6ad2b056d712", href: `${SHOP}/collections/our-products/aminos` },
-  { n: "06", name: "Muscle Building", meta: "Mass Gainers · Test · HMB", photo: "1581009146145-b5ef050c2e1e", href: `${SHOP}/collections/muscle-building` },
+  { n: "01", name: "Protein", meta: "Whey · Iso · Vegan · Casein", photo: "1583454110551-21f2fa2afe61", href: storeHref("/collections/our-products/protein") },
+  { n: "02", name: "Pre-Workout", meta: "Stim · Pump · Focus", photo: "1599058917765-a780eda07a3e", href: storeHref("/collections/types?q=PRE-WORKOUT") },
+  { n: "03", name: "Creatine", meta: "Mono · HCL · Blends", photo: "1517836357463-d25dfeac3438", href: storeHref("/collections/types?q=Creatine") },
+  { n: "04", name: "Vitamins & Health", meta: "Immune · Joint · Sleep", photo: "1571019613454-1cb2f99b2d8b", href: storeHref("/collections/vitamins") },
+  { n: "05", name: "Amino Acids", meta: "BCAA · EAA · Glutamine", photo: "1517963879433-6ad2b056d712", href: storeHref("/collections/our-products/aminos") },
+  { n: "06", name: "Muscle Building", meta: "Mass Gainers · Test · HMB", photo: "1581009146145-b5ef050c2e1e", href: storeHref("/collections/muscle-building") },
 ];
 
 // Real brands carried, per reflexsupplements.com/brands-we-carry.

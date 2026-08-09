@@ -1,4 +1,4 @@
-import { nav, social, SITE, SHOP } from "@/lib/content";
+import { nav, social, SITE, storeHref } from "@/lib/content";
 
 function SocialIcon({ name }: { name: string }) {
   if (name === "Instagram")
@@ -53,7 +53,7 @@ export function Footer() {
                 <li><a href="#franchise">Franchising</a></li>
                 <li><a href={`${SITE}/about/`} target="_blank" rel="noopener">Best Price Promise</a></li>
                 <li><a href="#newsletter">Newsletter</a></li>
-                <li><a href={SHOP} target="_blank" rel="noopener">Online Store</a></li>
+                <li><a href={storeHref("/")} target="_blank" rel="noopener">Online Store</a></li>
               </ul>
             </div>
             <div>
