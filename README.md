@@ -79,8 +79,12 @@ preview/index.html    Dependency-free live preview (design/QA surface)
 
 - **Palette:** black `#121212`, warm paper `#F4F1EA`, Reflex red `#E4002B`. Red is
   used strategically for CTAs, accents and one full statement section (Franchising).
-- **Type:** Archivo (display, 900) + Inter (body). Fluid `clamp()` scale, headlines
-  up to ~180px on desktop, tight leading, intentional uppercase.
+- **Type (athletic-editorial):** **Bricolage Grotesque** for the heavy display
+  headlines, **Fraunces** high-contrast *serif italic* for the red accent words
+  (the grotesque × serif contrast is the signature move), **Hanken Grotesk** for
+  body/UI. Fluid `clamp()` scale, headlines up to ~180px, tight leading.
+- **Texture:** a fine monochrome film-grain overlay and inset keyline frames on the
+  standalone imagery give it a printed-broadsheet feel rather than flat webpage.
 - **Motion:** masked line reveals, staggered scroll reveals, marquees, hover image
   scaling, animated arrows, a scroll-linked "difference" counter, count-up stats,
   hero parallax, momentum scrolling, and a desktop cursor. Everything is gated on

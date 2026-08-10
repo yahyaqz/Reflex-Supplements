@@ -7,7 +7,7 @@
 <meta name="description" content="Reflex Supplements — Canadian sports nutrition since 1994. Protein, pre-workout, creatine, vitamins and expert advice to help you reach your goals." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Fraunces:ital,opsz,wght@1,9..144,400..600&family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
 <style>
 /* ============================================================
    REFLEX SUPPLEMENTS — Design System (SurSur-inspired editorial)
@@ -27,8 +27,9 @@
   --line-on-dark:rgba(255,255,255,.16);
 
   /* Type */
-  --font-display:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
-  --font-sans:"Inter","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
+  --font-display:"Bricolage Grotesque","Archivo","Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --font-sans:"Hanken Grotesk","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 
   --fs-hero:clamp(3.4rem,13.2vw,12rem);
   --fs-display:clamp(2.7rem,9vw,9rem);
@@ -65,6 +66,9 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit}
 ::selection{background:var(--red);color:#fff}
 
+/* Fine film grain for editorial atmosphere */
+body::before{content:"";position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.055;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:140px}
+
 h1,h2,h3,h4{margin:0;font-family:var(--font-display);font-weight:900;line-height:.9;letter-spacing:-.02em}
 p{margin:0}
 
@@ -81,6 +85,11 @@ p{margin:0}
 .display{font-family:var(--font-display);font-weight:900;letter-spacing:-.03em;line-height:.86;text-transform:uppercase}
 .lead{font-size:var(--fs-lead);line-height:1.4;color:var(--ink);max-width:46ch}
 .muted{color:var(--muted)}
+
+/* Editorial serif accents — high-contrast serif italic against the grotesque */
+.hero__headline .red,.headline .red,.footer__big .red,.franchise__head .white{
+  font-family:var(--font-serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:-.005em;
+}
 
 /* ---- Buttons ------------------------------------------------ */
 .btn{
@@ -207,6 +216,8 @@ body.has-cursor,body.has-cursor *{cursor:none !important}
 .hero__media{position:relative;aspect-ratio:4/5;overflow:hidden;background:#d9d4c9;align-self:end}
 .hero__media img{position:absolute;inset:0;width:100%;height:116%;object-fit:cover;filter:grayscale(1) contrast(1.06);will-change:transform}
 .hero__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(228,0,43,.14),transparent 42%,rgba(18,18,18,.34));mix-blend-mode:multiply}
+/* Editorial inset keyline frame on standalone imagery */
+.hero__media::before,.story__media::before{content:"";position:absolute;inset:12px;border:1px solid rgba(255,255,255,.28);z-index:3;pointer-events:none}
 .hero__badge{position:absolute;left:clamp(.9rem,1.6vw,1.4rem);top:clamp(.9rem,1.6vw,1.4rem);z-index:2;background:var(--red);color:#fff;font-family:var(--font-display);font-weight:800;text-transform:uppercase;font-size:.68rem;letter-spacing:.16em;padding:.55em 1em;border-radius:999px}
 .hero__mediacap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(.8rem,1.4vw,1.2rem);color:#fff;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
 .hero__cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:.3rem}

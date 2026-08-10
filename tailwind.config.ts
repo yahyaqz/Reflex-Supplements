@@ -16,8 +16,9 @@ const config: Config = {
         muted: { DEFAULT: "#6b675f", dark: "#a7a29a" },
       },
       fontFamily: {
-        display: ["var(--font-archivo)", "Archivo", "Helvetica Neue", "sans-serif"],
-        sans: ["var(--font-inter)", "Inter", "Helvetica", "Arial", "sans-serif"],
+        display: ["var(--font-bricolage)", "Bricolage Grotesque", "Archivo", "sans-serif"],
+        serif: ["var(--font-fraunces)", "Fraunces", "Georgia", "serif"],
+        sans: ["var(--font-hanken)", "Hanken Grotesk", "Inter", "sans-serif"],
       },
       transitionTimingFunction: {
         editorial: "cubic-bezier(.19,1,.22,1)",
